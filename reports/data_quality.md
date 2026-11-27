@@ -24,7 +24,7 @@
 
 ## 3. Resultados de la inspección estructural
 
-Se aplicaron `head()`, `tail()`, `shape`, `columns`, `dtypes`, `info()` y `describe()` (ver `notebooks/diagnostico_calidad.ipynb`).
+Se aplicaron `head()`, `tail()`, `shape`, `columns`, `dtypes`, `info()` y `describe()` (ver `notebooks/data_quality.ipynb`).
 
 | Dataset | Filas | Columnas | Tipos de datos | Observaciones |
 | --- | --- | --- | --- | --- |
