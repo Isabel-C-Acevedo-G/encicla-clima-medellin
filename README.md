@@ -1,122 +1,95 @@
-# Preparación de datos · EnCicla Medellín
+# Demanda horaria de bicicletas y clima (Capital Bikeshare)
 
-**Aprendiz:** Isabel Cristina Acevedo Guirales · **Ficha:** 3169901
-**Programa:** Tecnólogo en Análisis y Desarrollo de Software · SENA
-**Instructor:** Carlos Enrique Navia Torres
-**Actividades:** GA1-220501094-01-AA1-EV05 (diagnóstico de calidad de datos) y GA1-220501094-01-AA1-EV07 (preparación, limpieza y estructuración de datos)
+**Aprendiz:** Isabel Cristina Acevedo Guirales · **Ficha:** 3169901  
+**Programa:** Tecnólogo en Análisis y Desarrollo de Software · SENA  
+**Instructor:** Carlos Enrique Navia Torres  
+**Evidencia final:** GA1-220501094-01-AA1-EV09 · etiqueta `v1.0.0`
 
 ## Descripción
 
-Proyecto de ciencia de datos sobre el uso de las bicicletas públicas **EnCicla** en Medellín y su relación con las condiciones climáticas y las horas pico. El repositorio contiene el **diagnóstico de calidad** de los datos y la **preparación, limpieza y estructuración** de los datasets con Python y Pandas.
+Proyecto de ciencia de datos que analiza cómo la **temperatura**, la **humedad** y la **situación climática** se relacionan con la **demanda horaria** de bicicletas compartidas en Washington D.C. (Capital Bikeshare, 2011–2012), usando el [Bike Sharing Dataset de UCI](https://archive.ics.uci.edu/dataset/275/bike+sharing+dataset) (licencia CC BY 4.0).
 
-> **Los datos son simulados.** No se encontraron datos públicos de EnCicla viaje por viaje, así que se generan con un script que además introduce problemas de calidad a propósito para practicar. Los resultados no describen el comportamiento real del sistema.
-
-## Propósito
-
-Identificar en qué momentos y bajo qué condiciones el sistema se satura o se queda sin bicicletas disponibles, para que la unidad de movilidad pueda planificar mejor la distribución de las bicicletas antes de las horas pico.
+> **Cambio de ciudad autorizado por el instructor.** El proyecto inició con EnCicla Medellín (datos simulados en EV05/EV07). Para la EV09 se adoptaron datos reales de UCI porque no hay viajes horarios abiertos de EnCicla.
 
 ## Pregunta analítica
 
-¿Cómo nos afectan las condiciones climáticas los días de la semana durante las horas pico en la ciudad de Medellín?
+¿Cómo se relacionan la temperatura, la humedad y las condiciones climáticas con la demanda horaria de bicicletas compartidas en Washington D.C. (2011–2012), y en qué franjas horarias y tipos de día (laboral vs fin de semana) esa relación es más fuerte?
 
 **Tipo de análisis:** descriptivo y diagnóstico.
 
-## Fuentes de datos
+## Resultados (resumen)
 
-| Dataset | Archivo en `data/raw/` | Fuente | Descripción |
-| --- | --- | --- | --- |
-| viajes | `viajes_encicla_simulado.csv` | Simulado con `scripts/generar_datos_simulados.py` | 21.806 viajes del 1 de agosto al 31 de octubre de 2026: ID, estación de origen y destino, hora de inicio y duración |
-| clima | `clima_medellin_simulado.csv` | Simulado con `scripts/generar_datos_simulados.py` | 2.160 registros por hora: tipo de clima y temperatura |
+- Correlación temperatura–demanda: **0,405**; humedad–demanda: **−0,323**.
+- Lluvia/nieve ligera: **−45,5 %** de alquileres vs clima despejado.
+- Horas pico laborales: media **386,8** bicicletas/hora (vs **141,7** fuera de pico).
+- Perfil laboral con picos en **8 h** y **17–18 h**; fin de semana con curva diurna.
 
-Los archivos originales de `data/raw/` **no se publican ni se modifican**. Para crearlos:
+![Alquileres por hora y tipo de día](reports/figures/rentals_by_hour_daytype.png)
 
-```bash
-python scripts/generar_datos_simulados.py
-```
+![Temperatura vs alquileres](reports/figures/temp_vs_rentals_scatter.png)
 
-El script usa una semilla fija, así que siempre genera los mismos archivos.
+Informe completo: [`reports/analytical_report.md`](reports/analytical_report.md) · PDF: [`reports/analytical_report.pdf`](reports/analytical_report.pdf)  
+Bitácora de prompts (IA): [`prompts.md`](prompts.md)
 
 ## Estructura del repositorio
 
 ```text
 encicla-clima-medellin/
 ├── README.md
+├── prompts.md
 ├── .gitignore
 ├── requirements.txt
 ├── data/
-│   ├── raw/                      # datasets originales (no versionados)
-│   └── processed/                # datasets limpios y estructurados
-│       ├── trips_clean.csv
-│       ├── weather_clean.csv
-│       └── trips_weather.csv
+│   ├── raw/                         # hour.csv (UCI; ver instrucciones)
+│   └── processed/
+│       └── bike_sharing_hourly.csv  # dataset analizado en EV09
 ├── notebooks/
-│   ├── data_quality.ipynb        # diagnóstico de calidad
-│   └── data_preparation.ipynb    # limpieza, análisis y estructuración
+│   ├── data_quality.ipynb           # EV05 (histórico EnCicla simulado)
+│   ├── data_preparation.ipynb       # EV07 (histórico EnCicla simulado)
+│   └── analytical_report.ipynb      # EV09
 ├── reports/
-│   ├── data_quality.md
-│   └── hallazgos_calidad.csv
+│   ├── analytical_report.md
+│   ├── analytical_report.pdf
+│   ├── figures/                     # 5 visualizaciones EV09
+│   └── data_quality.md
 └── scripts/
-    └── generar_datos_simulados.py
+    ├── prepare_bike_sharing.py
+    ├── run_analytical_report.py
+    └── export_report_pdf.py
 ```
 
-## Transformaciones realizadas (`notebooks/data_preparation.ipynb`)
+## Datos
 
-### Limpieza y estandarización
+1. Descarga el zip desde UCI: https://archive.ics.uci.edu/static/public/275/bike+sharing+dataset.zip  
+2. Extrae `hour.csv` (~1,1 MB) en `data/raw/hour.csv`  
+   (también disponible en `C:\kit-ev09\hour.csv` si ya lo descargaste en clase).
+3. Genera el procesado:
 
-Se construyó un pipeline con funciones reutilizables y `pipe()`, con una bitácora de cada paso y validaciones con `assert`.
+```bash
+python scripts/prepare_bike_sharing.py
+```
 
-| Dataset | Problema | Tratamiento | Resultado |
-| --- | --- | --- | --- |
-| viajes | 40 filas duplicadas | Eliminarlas | 0 duplicados |
-| viajes | 15 valores "sin dato" en `Hora_Inicio` | Pasarlos a nulo y eliminar esos viajes | 21.806 filas quedaron en 21.751 |
-| viajes | `Hora_Inicio` como texto | Convertir a fecha | Tipo fecha, sin nulos |
-| viajes | 60 estaciones de origen vacías | Rellenar con "Sin dato" | 0 nulas |
-| viajes | 45 duraciones fuera de 1–180 min | Dejar la duración en nulo y conservar el viaje | 0 fuera de rango |
-| clima | `Tipo_Clima` escrito de 7 formas | Unificar en Soleado, Nublado y Lluvioso | 3 climas más "Sin dato" |
-| clima | 62 `Tipo_Clima` vacíos | Marcar como "Sin dato" | 0 nulos |
-| clima | 20 temperaturas fuera de 5–40 °C (99,9) | Dejarlas en nulo | 169 temperaturas nulas en total |
-| clima | `Fecha_Hora` como texto | Convertir a fecha | Tipo fecha, una fila por hora |
-
-Las 48 horas sin registro de clima y las temperaturas nulas **no se imputan**, para no inventar datos.
-
-### Filtrado, ordenamiento y agrupación
-
-Filtros con condiciones booleanas, `isin()`, `between()` y `query()`; ordenamiento con `sort_values()` y `nlargest()`; y cuatro indicadores con `groupby()`, `agg()`, tablas dinámicas y `crosstab()`:
-
-1. Viajes por día de la semana.
-2. Viajes por hora del día y concentración en horas pico (las 6 horas pico concentran el 53,7 % de los viajes).
-3. Viajes en hora pico según el tipo de día.
-4. Distribución del clima en las horas pico.
-
-### Combinación y estructuración
-
-Se unieron viajes y clima con `merge()` (`left`, `many_to_one`) por la hora del viaje, porque la pregunta analítica cruza ambos datasets. Se validaron las claves, las cantidades (21.751 viajes antes y después, ninguno perdido) y la consistencia del clima unido. Hay 317 viajes sin registro de clima, que corresponden a las 48 horas faltantes.
-
-| Archivo en `data/processed/` | Filas × columnas | Contenido |
-| --- | --- | --- |
-| `trips_clean.csv` | 21.751 × 11 | Viajes limpios, con hora, día de la semana, tipo de día y marca de hora pico |
-| `weather_clean.csv` | 2.160 × 3 | Clima por hora limpio y estandarizado |
-| `trips_weather.csv` | 21.751 × 14 | Dataset consolidado: cada viaje con el clima de su hora |
-
-## Cómo reproducir
-
-Requiere Python 3.11 o superior y Git. Los comandos son para Git Bash (en macOS o Linux, la terminal normal).
+## Cómo reproducir el análisis EV09
 
 ```bash
 git clone https://github.com/Isabel-C-Acevedo-G/encicla-clima-medellin.git
 cd encicla-clima-medellin
+git checkout v1.0.0
 
 python -m venv .venv
-source .venv/Scripts/activate     # macOS/Linux: source .venv/bin/activate
+# Windows PowerShell:
+.\.venv\Scripts\Activate.ps1
 python -m pip install -r requirements.txt
 
-python scripts/generar_datos_simulados.py
+# Colocar hour.csv en data/raw/ y luego:
+python scripts/prepare_bike_sharing.py
+python scripts/run_analytical_report.py
 ```
 
-1. Abre `notebooks/data_quality.ipynb` en VS Code, elige el kernel **.venv** y ejecuta **Run All** (diagnóstico de calidad).
-2. Abre `notebooks/data_preparation.ipynb` y ejecuta **Run All**. Genera los archivos de `data/processed/`.
+Abre `notebooks/analytical_report.ipynb`, selecciona el kernel `.venv` y ejecuta **Restart & Run All**.
 
-## Informes
+## Actividades previas (conservadas)
 
-- Diagnóstico de calidad: [`reports/data_quality.md`](reports/data_quality.md)
-- Tabla de hallazgos: [`reports/hallazgos_calidad.csv`](reports/hallazgos_calidad.csv)
+- **EV05/EV06:** diagnóstico de calidad con datos simulados EnCicla.
+- **EV07:** preparación de datos EnCicla en `feature/project-data-preparation`.
+- Los notebooks y reportes históricos se mantienen para trazabilidad del proceso formativo.
