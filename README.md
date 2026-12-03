@@ -1,79 +1,95 @@
-# Diagnóstico de calidad de datos · EnCicla Medellín
+# Demanda horaria de bicicletas y clima (Capital Bikeshare)
 
-**Aprendiz: Isabel Cristina Acevedo Guirales · Ficha: 3169901
-**Programa: Tecnólogo en Análisis y Desarrollo de Software · SENA
-Instructor: Carlos Enrique Navia Torres
-Actividad: EV06 – Diagnosticar la calidad de datos: preparación, exploración y documentación
+**Aprendiz:** Isabel Cristina Acevedo Guirales · **Ficha:** 3169901  
+**Programa:** Tecnólogo en Análisis y Desarrollo de Software · SENA  
+**Instructor:** Carlos Enrique Navia Torres  
+**Evidencia final:** GA1-220501094-01-AA1-EV09 · etiqueta `v1.0.0`
 
 ## Descripción
 
-Proyecto de ciencia de datos sobre el uso de las bicicletas públicas EnCicla en Medellín y su relación con las condiciones climáticas y las horas pico. Este repositorio contiene el diagnóstico inicial de calidad de los datasets del proyecto, hecho con Python y Pandas, antes de cualquier limpieza o análisis.
+Proyecto de ciencia de datos que analiza cómo la **temperatura**, la **humedad** y la **situación climática** se relacionan con la **demanda horaria** de bicicletas compartidas en Washington D.C. (Capital Bikeshare, 2011–2012), usando el [Bike Sharing Dataset de UCI](https://archive.ics.uci.edu/dataset/275/bike+sharing+dataset) (licencia CC BY 4.0).
 
-Los datos son simulados. No se encontraron datos públicos de EnCicla viaje por viaje, así que se generan con un script que además introduce problemas de calidad a propósito para practicar el diagnóstico. Los resultados no describen el comportamiento real del sistema.
-
-## Propósito
-
-Identificar en qué momentos y bajo qué condiciones el sistema se satura o se queda sin bicicletas disponibles, para que la unidad de movilidad pueda planificar mejor la distribución de las bicicletas antes de las horas pico. Esta etapa verifica si los datos están en condiciones de responder esa pregunta.
+> **Cambio de ciudad autorizado por el instructor.** El proyecto inició con EnCicla Medellín (datos simulados en EV05/EV07). Para la EV09 se adoptaron datos reales de UCI porque no hay viajes horarios abiertos de EnCicla.
 
 ## Pregunta analítica
 
-¿Cómo nos afectan las condiciones climáticas los días de la semana durante las horas pico en la ciudad de Medellín?
+¿Cómo se relacionan la temperatura, la humedad y las condiciones climáticas con la demanda horaria de bicicletas compartidas en Washington D.C. (2011–2012), y en qué franjas horarias y tipos de día (laboral vs fin de semana) esa relación es más fuerte?
 
-Tipo de análisis: descriptivo y diagnóstico.
+**Tipo de análisis:** descriptivo y diagnóstico.
 
- Datasets utilizados
+## Resultados (resumen)
 
-| Dataset | Archivo en `data/raw/` | Fuente | Descripción |
-| --- | --- | --- | --- |
-| viajes | `viajes_encicla_simulado.csv` | Simulado con `scripts/generar_datos_simulados.py` | 21.806 viajes del 1 de agosto al 31 de octubre de 2026: ID, estación de origen y destino, hora de inicio y duración |
-| clima | `clima_medellin_simulado.csv` | Simulado con `scripts/generar_datos_simulados.py` | 2.160 registros por hora: tipo de clima y temperatura |
+- Correlación temperatura–demanda: **0,405**; humedad–demanda: **−0,323**.
+- Lluvia/nieve ligera: **−45,5 %** de alquileres vs clima despejado.
+- Horas pico laborales: media **386,8** bicicletas/hora (vs **141,7** fuera de pico).
+- Perfil laboral con picos en **8 h** y **17–18 h**; fin de semana con curva diurna.
 
-Cómo obtener los datos
+![Alquileres por hora y tipo de día](reports/figures/rentals_by_hour_daytype.png)
 
-Los archivos de datos no se publican en este repositorio (se generan con un script). Para crearlos, con el entorno ya instalado (ver abajo):
+![Temperatura vs alquileres](reports/figures/temp_vs_rentals_scatter.png)
 
-bash
-python scripts/generar_datos_simulados.py
-```
+Informe completo: [`reports/analytical_report.md`](reports/analytical_report.md) · PDF: [`reports/analytical_report.pdf`](reports/analytical_report.pdf)  
+Bitácora de prompts (IA): [`prompts.md`](prompts.md)
 
-El script usa una semilla fija, así que siempre genera los mismos archivos en `data/raw/`.
+## Estructura del repositorio
 
- Estructura 
-
+```text
 encicla-clima-medellin/
 ├── README.md
+├── prompts.md
 ├── .gitignore
 ├── requirements.txt
 ├── data/
-│   └── raw/                      
-├── scripts/
-│   └── generar_datos_simulados.py
+│   ├── raw/                         # hour.csv (UCI; ver instrucciones)
+│   └── processed/
+│       └── bike_sharing_hourly.csv  # dataset analizado en EV09
 ├── notebooks/
-│   └── diagnostico_calidad.ipynb
-└── reports/
-    ├── informe_diagnostico.md
-    └── hallazgos_calidad.csv
-
-
-Cómo reproducir el diagnóstico
-
-Requiere Python 3.11 o superior y Git. Los comandos son para Git Bash (en macOS o Linux, la terminal normal).
-
-bash
-git clone https://github.com/Isabel-C-Acevedo-G/encicla-clima-medellin.git
-cd encicla-clima-medellin
-
-python -m venv .venv
-source .venv/Scripts/activate    
-python -m pip install -r requirements.txt
-
-python scripts/generar_datos_simulados.py
+│   ├── data_quality.ipynb           # EV05 (histórico EnCicla simulado)
+│   ├── data_preparation.ipynb       # EV07 (histórico EnCicla simulado)
+│   └── analytical_report.ipynb      # EV09
+├── reports/
+│   ├── analytical_report.md
+│   ├── analytical_report.pdf
+│   ├── figures/                     # 5 visualizaciones EV09
+│   └── data_quality.md
+└── scripts/
+    ├── prepare_bike_sharing.py
+    ├── run_analytical_report.py
+    └── export_report_pdf.py
 ```
 
-1. Abre `notebooks/diagnostico_calidad.ipynb` en VS Code y elige el kernel .venv.
-2. Revisa las celdas de configuración (`DATASETS` y `COLUMNAS`) y ejecuta Run All.
-3. El notebook genera `reports/hallazgos_calidad.csv`; el informe completo está en `reports/informe_diagnostico.md`.
+## Datos
 
-Resultados
+1. Descarga el zip desde UCI: https://archive.ics.uci.edu/static/public/275/bike+sharing+dataset.zip  
+2. Extrae `hour.csv` (~1,1 MB) en `data/raw/hour.csv`  
+   (también disponible en `C:\kit-ev09\hour.csv` si ya lo descargaste en clase).
+3. Genera el procesado:
 
-El diagnóstico encontró 11 problemas de calidad: valores faltantes (incluidos "sin dato"), fechas guardadas como texto, 40 viajes duplicados, 45 duraciones fuera de rango, 20 temperaturas imposibles, el clima escrito de 7 formas para 3 categorías y 48 horas sin registro de clima. Los datos cubren los 7 días de la semana y las 24 horas, por lo que permiten continuar con el proyecto después de una limpieza. El detalle está en [`reports/informe_diagnostico.md`](reports/informe_diagnostico.md).
+```bash
+python scripts/prepare_bike_sharing.py
+```
+
+## Cómo reproducir el análisis EV09
+
+```bash
+git clone https://github.com/Isabel-C-Acevedo-G/encicla-clima-medellin.git
+cd encicla-clima-medellin
+git checkout v1.0.0
+
+python -m venv .venv
+# Windows PowerShell:
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+
+# Colocar hour.csv en data/raw/ y luego:
+python scripts/prepare_bike_sharing.py
+python scripts/run_analytical_report.py
+```
+
+Abre `notebooks/analytical_report.ipynb`, selecciona el kernel `.venv` y ejecuta **Restart & Run All**.
+
+## Actividades previas (conservadas)
+
+- **EV05/EV06:** diagnóstico de calidad con datos simulados EnCicla.
+- **EV07:** preparación de datos EnCicla en `feature/project-data-preparation`.
+- Los notebooks y reportes históricos se mantienen para trazabilidad del proceso formativo.
