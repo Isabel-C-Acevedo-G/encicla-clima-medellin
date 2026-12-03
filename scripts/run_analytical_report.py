@@ -150,9 +150,9 @@ def save_figures(df: pd.DataFrame) -> list[str]:
     # 1) Histogram - quantitative continuous-ish count distribution
     fig, ax = plt.subplots()
     ax.hist(df["total_rentals"], bins=40, color="#1f77b4", edgecolor="white")
-    ax.set_title("Distribution of hourly bike rentals")
-    ax.set_xlabel("Total rentals per hour (bikes)")
-    ax.set_ylabel("Frequency (hours)")
+    ax.set_title("Distribucion de alquileres horarios de bicicletas")
+    ax.set_xlabel("Alquileres totales por hora (bicicletas)")
+    ax.set_ylabel("Frecuencia (horas)")
     p = FIG / "rentals_histogram.png"
     fig.tight_layout()
     fig.savefig(p, dpi=150)
@@ -166,11 +166,11 @@ def save_figures(df: pd.DataFrame) -> list[str]:
     fig, ax = plt.subplots()
     for label, g in by_hour_day.groupby("day_type"):
         ax.plot(g["hour"], g["total_rentals"], marker="o", label=label)
-    ax.set_title("Average rentals by hour and day type")
-    ax.set_xlabel("Hour of day (0-23)")
-    ax.set_ylabel("Average rentals (bikes/hour)")
+    ax.set_title("Alquileres promedio por hora y tipo de dia")
+    ax.set_xlabel("Hora del dia (0-23)")
+    ax.set_ylabel("Alquileres promedio (bicicletas/hora)")
     ax.set_xticks(range(0, 24, 2))
-    ax.legend(title="Day type")
+    ax.legend(title="Tipo de dia")
     p = FIG / "rentals_by_hour_daytype.png"
     fig.tight_layout()
     fig.savefig(p, dpi=150)
@@ -191,11 +191,12 @@ def save_figures(df: pd.DataFrame) -> list[str]:
     ax.bar(range(len(by_weather)), by_weather.values, color="#2ca02c")
     ax.set_xticks(range(len(by_weather)))
     ax.set_xticklabels(
-        ["Clear", "Mist", "Light rain/\nsnow", "Heavy rain/\nsnow"], rotation=0
+        ["Despejado", "Niebla/\nnublado", "Lluvia/nieve\nligera", "Lluvia/nieve\nfuerte"],
+        rotation=0,
     )
-    ax.set_title("Average hourly rentals by weather situation")
-    ax.set_xlabel("Weather situation")
-    ax.set_ylabel("Average rentals (bikes/hour)")
+    ax.set_title("Alquileres promedio por situacion climatica")
+    ax.set_xlabel("Situacion climatica")
+    ax.set_ylabel("Alquileres promedio (bicicletas/hora)")
     p = FIG / "rentals_by_weather.png"
     fig.tight_layout()
     fig.savefig(p, dpi=150)
@@ -212,9 +213,9 @@ def save_figures(df: pd.DataFrame) -> list[str]:
         s=12,
         c="#ff7f0e",
     )
-    ax.set_title("Temperature vs hourly rentals (sample of 3,000 hours)")
-    ax.set_xlabel("Temperature (C)")
-    ax.set_ylabel("Total rentals (bikes/hour)")
+    ax.set_title("Temperatura vs alquileres horarios (muestra de 3.000 horas)")
+    ax.set_xlabel("Temperatura (°C)")
+    ax.set_ylabel("Alquileres totales (bicicletas/hora)")
     p = FIG / "temp_vs_rentals_scatter.png"
     fig.tight_layout()
     fig.savefig(p, dpi=150)
@@ -226,7 +227,7 @@ def save_figures(df: pd.DataFrame) -> list[str]:
     df["humidity_bin"] = pd.cut(
         df["humidity_pct"],
         bins=[-0.1, 40, 60, 80, 100],
-        labels=["Low (<=40%)", "Medium (40-60%)", "High (60-80%)", "Very high (>80%)"],
+        labels=["Baja (<=40%)", "Media (40-60%)", "Alta (60-80%)", "Muy alta (>80%)"],
     )
     fig, ax = plt.subplots()
     sns.boxplot(
@@ -236,9 +237,9 @@ def save_figures(df: pd.DataFrame) -> list[str]:
         ax=ax,
         color="#9467bd",
     )
-    ax.set_title("Hourly rentals by humidity range")
-    ax.set_xlabel("Humidity range (%)")
-    ax.set_ylabel("Total rentals (bikes/hour)")
+    ax.set_title("Alquileres horarios segun rango de humedad")
+    ax.set_xlabel("Rango de humedad (%)")
+    ax.set_ylabel("Alquileres totales (bicicletas/hora)")
     plt.xticks(rotation=15)
     p = FIG / "rentals_by_humidity_boxplot.png"
     fig.tight_layout()
