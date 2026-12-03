@@ -214,3 +214,9 @@ La IA aceleró la estructura del notebook, las figuras y el informe, pero cada n
 ### Declaración de uso responsable
 
 Declaro que utilicé asistentes de IA solo como apoyo. No compartí datos personales ni sensibles. Soy responsable del código ejecutado, de las cifras reportadas y de las conclusiones. En la sustentación puedo explicar cualquier fragmento generado con IA.
+
+
+## Verificacion final de entrega
+
+Bitacora cerrada tras ejecutar el notebook de punta a punta y contrastar cifras con reports/analysis_metrics.json (3 dic 2026).
+
