@@ -1,108 +1,108 @@
 {
-  "univariate": {
-    "rows": 17379,
-    "cols": 19,
-    "period": [
+  "univariado": {
+    "filas": 17379,
+    "columnas": 19,
+    "periodo": [
       "2011-01-01",
       "2012-12-31"
     ],
-    "rentals": {
-      "mean": 189.46,
-      "median": 142.0,
-      "std": 181.39,
+    "alquileres": {
+      "media": 189.46,
+      "mediana": 142.0,
+      "desv_est": 181.39,
       "min": 1,
       "max": 977,
       "q25": 40.0,
       "q75": 281.0,
       "total": 3292679
     },
-    "temp_c": {
-      "mean": 20.38,
-      "median": 20.5,
-      "std": 7.89,
+    "temperatura_c": {
+      "media": 20.38,
+      "mediana": 20.5,
+      "desv_est": 7.89,
       "min": 0.82,
       "max": 41.0
     },
-    "humidity_pct": {
-      "mean": 62.72,
-      "median": 63.0,
-      "std": 19.29,
+    "humedad_pct": {
+      "media": 62.72,
+      "mediana": 63.0,
+      "desv_est": 19.29,
       "min": 0.0,
       "max": 100.0
     },
-    "weather_counts": {
+    "conteos_clima": {
       "Despejado / Parcialmente nublado": 11413,
       "Niebla / Nublado": 4544,
       "Lluvia / nieve ligera": 1419,
       "Lluvia / nieve fuerte": 3
     },
-    "weather_pct": {
+    "porcentajes_clima": {
       "Despejado / Parcialmente nublado": 65.67,
       "Niebla / Nublado": 26.15,
       "Lluvia / nieve ligera": 8.17,
       "Lluvia / nieve fuerte": 0.02
     },
-    "day_type_counts": {
+    "conteos_tipo_dia": {
       "Dia laboral": 11865,
       "Fin de semana / festivo": 5514
     }
   },
-  "bivariate": {
-    "corr_temp_rentals": 0.405,
-    "corr_humidity_rentals": -0.323,
-    "corr_wind_rentals": 0.093,
-    "mean_by_weather": {
+  "bivariado": {
+    "corr_temp_alquileres": 0.405,
+    "corr_humedad_alquileres": -0.323,
+    "corr_viento_alquileres": 0.093,
+    "media_por_clima": {
       "Despejado / Parcialmente nublado": {
-        "mean": 204.87,
-        "median": 159.0,
+        "media": 204.87,
+        "mediana": 159.0,
         "n": 11413
       },
       "Niebla / Nublado": {
-        "mean": 175.17,
-        "median": 133.0,
+        "media": 175.17,
+        "mediana": 133.0,
         "n": 4544
       },
       "Lluvia / nieve ligera": {
-        "mean": 111.58,
-        "median": 63.0,
+        "media": 111.58,
+        "mediana": 63.0,
         "n": 1419
       },
       "Lluvia / nieve fuerte": {
-        "mean": 74.33,
-        "median": 36.0,
+        "media": 74.33,
+        "mediana": 36.0,
         "n": 3
       }
     },
-    "clear_vs_light_rain_drop_pct": 45.5,
-    "clear_vs_heavy_rain_drop_pct": 63.7,
-    "peak_mean": 331.65,
-    "offpeak_mean": 141.71,
-    "working_peak_mean": 386.75,
-    "weekend_mean": 181.41,
-    "top_hours": [
+    "caida_pct_lluvia_ligera_vs_despejado": 45.5,
+    "caida_pct_lluvia_fuerte_vs_despejado": 63.7,
+    "media_pico": 331.65,
+    "media_fuera_pico": 141.71,
+    "media_pico_laboral": 386.75,
+    "media_fin_semana": 181.41,
+    "horas_top": [
       {
-        "hour": 17,
-        "mean": 461.45
+        "hora": 17,
+        "media": 461.45
       },
       {
-        "hour": 18,
-        "mean": 425.51
+        "hora": 18,
+        "media": 425.51
       },
       {
-        "hour": 8,
-        "mean": 359.01
+        "hora": 8,
+        "media": 359.01
       }
     ],
-    "mean_by_temp_bin": {
+    "media_por_rango_temp": {
       "<=10 C": 70.0,
       "10-20 C": 144.17,
       "20-30 C": 223.05,
       ">30 C": 328.32
     },
-    "corr_temp_working_peak": 0.461,
-    "corr_temp_weekend": 0.515,
-    "by_hour": {
-      "hour": [
+    "corr_temp_pico_laboral": 0.461,
+    "corr_temp_fin_semana": 0.515,
+    "por_hora": {
+      "hora": [
         0,
         1,
         2,
@@ -128,7 +128,7 @@
         22,
         23
       ],
-      "total_rentals": [
+      "alquileres_totales": [
         53.89807162534435,
         33.3756906077348,
         22.86993006993007,
@@ -155,8 +155,8 @@
         87.83104395604396
       ]
     },
-    "by_hour_day": {
-      "hour": [
+    "por_hora_tipo_dia": {
+      "hora": [
         0,
         0,
         1,
@@ -206,7 +206,7 @@
         23,
         23
       ],
-      "day_type": [
+      "tipo_dia": [
         "Dia laboral",
         "Fin de semana / festivo",
         "Dia laboral",
@@ -256,7 +256,7 @@
         "Dia laboral",
         "Fin de semana / festivo"
       ],
-      "total_rentals": [
+      "alquileres_totales": [
         36.78629032258065,
         90.8,
         16.55263157894737,
@@ -308,7 +308,7 @@
       ]
     }
   },
-  "figures": [
+  "figuras": [
     "reports\\figures\\rentals_histogram.png",
     "reports\\figures\\rentals_by_hour_daytype.png",
     "reports\\figures\\rentals_by_weather.png",
