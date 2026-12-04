@@ -1,4 +1,4 @@
-"""Prepare UCI Bike Sharing hour.csv for EV09 analytical report."""
+"""Prepara hour.csv (UCI Bike Sharing) para el informe analitico EV09."""
 from pathlib import Path
 
 import pandas as pd
@@ -32,29 +32,32 @@ def main() -> None:
 
     out = pd.DataFrame(
         {
-            "datetime": pd.to_datetime(df["dteday"]) + pd.to_timedelta(df["hr"], unit="h"),
-            "date": pd.to_datetime(df["dteday"]),
-            "year": df["yr"].map({0: 2011, 1: 2012}).astype("int64"),
-            "month": df["mnth"].astype("int64"),
-            "hour": df["hr"].astype("int64"),
-            "season": df["season"].map(SEASON_MAP),
-            "weekday": df["weekday"].map(WEEKDAY_MAP),
-            "is_holiday": df["holiday"].astype("int64"),
-            "is_workingday": df["workingday"].astype("int64"),
-            "day_type": df["workingday"].map({1: "Dia laboral", 0: "Fin de semana / festivo"}),
-            "weather": df["weathersit"].map(WEATHER_MAP),
-            "temp_c": (df["temp"] * 41).round(2),
-            "feels_like_c": (df["atemp"] * 50).round(2),
-            "humidity_pct": (df["hum"] * 100).round(1),
-            "windspeed": (df["windspeed"] * 67).round(2),
-            "casual": df["casual"].astype("int64"),
-            "registered": df["registered"].astype("int64"),
-            "total_rentals": df["cnt"].astype("int64"),
+            "fecha_hora": pd.to_datetime(df["dteday"])
+            + pd.to_timedelta(df["hr"], unit="h"),
+            "fecha": pd.to_datetime(df["dteday"]),
+            "anio": df["yr"].map({0: 2011, 1: 2012}).astype("int64"),
+            "mes": df["mnth"].astype("int64"),
+            "hora": df["hr"].astype("int64"),
+            "estacion": df["season"].map(SEASON_MAP),
+            "dia_semana": df["weekday"].map(WEEKDAY_MAP),
+            "es_festivo": df["holiday"].astype("int64"),
+            "es_dia_laboral": df["workingday"].astype("int64"),
+            "tipo_dia": df["workingday"].map(
+                {1: "Dia laboral", 0: "Fin de semana / festivo"}
+            ),
+            "clima": df["weathersit"].map(WEATHER_MAP),
+            "temperatura_c": (df["temp"] * 41).round(2),
+            "sensacion_termica_c": (df["atemp"] * 50).round(2),
+            "humedad_pct": (df["hum"] * 100).round(1),
+            "velocidad_viento": (df["windspeed"] * 67).round(2),
+            "usuarios_casuales": df["casual"].astype("int64"),
+            "usuarios_registrados": df["registered"].astype("int64"),
+            "alquileres_totales": df["cnt"].astype("int64"),
         }
     )
-    out["is_peak_hour"] = out["hour"].isin([7, 8, 9, 16, 17, 18]).astype("int64")
+    out["es_hora_pico"] = out["hora"].isin([7, 8, 9, 16, 17, 18]).astype("int64")
     out.to_csv(OUT, index=False)
-    print(f"Wrote {OUT} -> {out.shape[0]} rows x {out.shape[1]} cols")
+    print(f"Escrito {OUT} -> {out.shape[0]} filas x {out.shape[1]} columnas")
 
 
 if __name__ == "__main__":

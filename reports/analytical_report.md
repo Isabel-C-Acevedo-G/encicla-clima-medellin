@@ -33,7 +33,7 @@ El proyecto inició con EnCicla (Medellín) y datos simulados. El instructor ind
 
 **Subpreguntas:**
 
-1. ¿Cómo se distribuye la demanda horaria (`total_rentals`)?
+1. ¿Cómo se distribuye la demanda horaria (`alquileres_totales`)?
 2. ¿Cómo cambia el perfil horario entre día laboral y fin de semana/festivo?
 3. ¿Qué relación hay entre temperatura y demanda?
 4. ¿Cómo varía la demanda según humedad y situación climática?
@@ -51,28 +51,28 @@ El proyecto inició con EnCicla (Medellín) y datos simulados. El instructor ind
 | Capital Bikeshare / Freemeteo (vía dataset UCI) | Conteos de alquiler y variables meteorológicas agregadas | Secundaria agregada; no es viaje a viaje de EnCicla |
 
 Archivo crudo: `data/raw/hour.csv` (~1,1 MB).  
-Archivo analizado: `data/processed/bike_sharing_hourly.csv` (17.379 × 19).
+Archivo analizado: `data/processed/bike_sharing_hourly.csv` (17.379 × 19), con nombres de columnas en español.
 
 ### Diccionario de datos (variables usadas)
 
 | Variable | Descripción | Tipo Pandas | Tipo estadístico | Unidad |
 | --- | --- | --- | --- | --- |
-| datetime | Fecha y hora del registro | datetime64 | — (índice temporal) | — |
-| hour | Hora del día | int64 | Cuantitativa discreta | 0–23 |
-| day_type | Día laboral o fin de semana/festivo | object | Cualitativa nominal | categoría |
-| weather | Situación climática | object | Cualitativa ordinal* | categoría |
-| temp_c | Temperatura | float64 | Cuantitativa continua | °C |
-| humidity_pct | Humedad relativa | float64 | Cuantitativa continua | % |
-| windspeed | Velocidad del viento | float64 | Cuantitativa continua | unidades del dataset |
-| total_rentals | Alquileres en la hora | int64 | Cuantitativa discreta | bicicletas/hora |
-| is_peak_hour | Marca de hora pico (7–9, 16–18) | int64 | Cualitativa nominal (binaria) | 0/1 |
-| is_workingday | Día laboral | int64 | Cualitativa nominal (binaria) | 0/1 |
+| fecha_hora | Fecha y hora del registro | datetime64 | — (índice temporal) | — |
+| hora | Hora del día | int64 | Cuantitativa discreta | 0–23 |
+| tipo_dia | Día laboral o fin de semana/festivo | object | Cualitativa nominal | categoría |
+| clima | Situación climática | object | Cualitativa ordinal* | categoría |
+| temperatura_c | Temperatura | float64 | Cuantitativa continua | °C |
+| humedad_pct | Humedad relativa | float64 | Cuantitativa continua | % |
+| velocidad_viento | Velocidad del viento | float64 | Cuantitativa continua | unidades del dataset |
+| alquileres_totales | Alquileres en la hora | int64 | Cuantitativa discreta | bicicletas/hora |
+| es_hora_pico | Marca de hora pico (7–9, 16–18) | int64 | Cualitativa nominal (binaria) | 0/1 |
+| es_dia_laboral | Día laboral | int64 | Cualitativa nominal (binaria) | 0/1 |
 
 \*Ordinal porque 1→4 implica empeoramiento del clima en el codebook UCI.
 
 ### Preparación y limpieza (EV05–EV07 y ajuste EV09)
 
-En evidencias previas se trabajó con datos simulados de EnCicla. Para EV09 se reemplazó la fuente por UCI: se desnormalizaron `temp`, `atemp`, `hum` y `windspeed` según el Readme del dataset, se mapearon etiquetas de clima/temporada/día y se creó `bike_sharing_hourly.csv`. Validación: 17.379 filas, 0 nulos en `total_rentals`.
+En evidencias previas se trabajó con datos simulados de EnCicla. Para EV09 se reemplazó la fuente por UCI: se desnormalizaron temperatura, sensación térmica, humedad y viento según el Readme del dataset, se mapearon etiquetas de clima/temporada/día al español y se creó `bike_sharing_hourly.csv`. Validación: 17.379 filas, 0 nulos en `alquileres_totales`.
 
 ---
 
@@ -91,9 +91,9 @@ En evidencias previas se trabajó con datos simulados de EnCicla. Para EV09 se r
 
 | Variable | Media | Mediana | Desv. est. | Mín | Máx |
 | --- | --- | --- | --- | --- | --- |
-| total_rentals | 189,46 | 142,00 | 181,39 | 1 | 977 |
-| temp_c | 20,38 | 20,50 | 7,89 | 0,82 | 41,00 |
-| humidity_pct | 62,72 | 63,00 | 19,29 | 0,00 | 100,00 |
+| alquileres_totales | 189,46 | 142,00 | 181,39 | 1 | 977 |
+| temperatura_c | 20,38 | 20,50 | 7,89 | 0,82 | 41,00 |
+| humedad_pct | 62,72 | 63,00 | 19,29 | 0,00 | 100,00 |
 
 - El total de alquileres en el período es **3.292.679**.
 - Clima: despejado/parcialmente nublado **65,67 %**; niebla/nublado **26,15 %**; lluvia/nieve ligera **8,17 %**; adversa fuerte **0,02 %** (solo 3 horas).
@@ -125,7 +125,7 @@ En evidencias previas se trabajó con datos simulados de EnCicla. Para EV09 se r
 
 ![Figura 4. Dispersión temperatura-demanda](figures/temp_vs_rentals_scatter.png)
 
-**Humedad.** Correlación humidity–demanda = **−0,323**. El boxplot por rangos muestra menor demanda cuando la humedad es muy alta.
+**Humedad.** Correlación humedad–demanda = **−0,323**. El boxplot por rangos muestra menor demanda cuando la humedad es muy alta.
 
 **Figura 5.** Boxplot de alquileres por rango de humedad.
 
@@ -151,7 +151,7 @@ La evidencia indica que **mejor temperatura y mejor clima se asocian a más alqu
 1. **Operación en picos laborales (7–9 y 16–18):** anticipar rebalanceo de bicicletas hacia estaciones de alta rotación.
 2. **Protocolo de clima adverso:** comunicar estado del servicio y ajustar personal de patio cuando el pronóstico indique lluvia; no sobreaprovisionar flota en esas horas.
 3. **Aprovechar ventanas de buen clima y temperatura >20 °C:** campañas de uso y revisión de capacidad en estaciones saturadas.
-4. **Tablero operativo horario × clima:** monitorear `hour`, `day_type`, `temp_c`, `humidity_pct` y `weather` para alertas tempranas.
+4. **Tablero operativo horario × clima:** monitorear `hora`, `tipo_dia`, `temperatura_c`, `humedad_pct` y `clima` para alertas tempranas.
 
 ---
 

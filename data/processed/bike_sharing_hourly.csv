@@ -1,4 +1,4 @@
-datetime,date,year,month,hour,season,weekday,is_holiday,is_workingday,day_type,weather,temp_c,feels_like_c,humidity_pct,windspeed,casual,registered,total_rentals,is_peak_hour
+fecha_hora,fecha,anio,mes,hora,estacion,dia_semana,es_festivo,es_dia_laboral,tipo_dia,clima,temperatura_c,sensacion_termica_c,humedad_pct,velocidad_viento,usuarios_casuales,usuarios_registrados,alquileres_totales,es_hora_pico
 2011-01-01 00:00:00,2011-01-01,2011,1,0,Primavera,Sabado,0,0,Fin de semana / festivo,Despejado / Parcialmente nublado,9.84,14.4,81.0,0.0,3,13,16,0
 2011-01-01 01:00:00,2011-01-01,2011,1,1,Primavera,Sabado,0,0,Fin de semana / festivo,Despejado / Parcialmente nublado,9.02,13.64,80.0,0.0,8,32,40,0
 2011-01-01 02:00:00,2011-01-01,2011,1,2,Primavera,Sabado,0,0,Fin de semana / festivo,Despejado / Parcialmente nublado,9.02,13.64,80.0,0.0,5,27,32,0
