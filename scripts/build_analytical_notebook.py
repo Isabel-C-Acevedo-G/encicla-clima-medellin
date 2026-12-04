@@ -230,7 +230,15 @@ md(
 - En horas pico laborales el promedio es ≈ 386.8 bicicletas/hora frente a ≈ 141.7 fuera de pico.
 - La correlacion temperatura-demanda en fin de semana (≈ 0.515) es mas fuerte que en pico laboral (≈ 0.461), coherente con viajes mas discrecionales.
 
-Narrativa completa, recomendaciones y referencias APA: `../reports/analytical_report.md`. Bitacora de prompts: `../prompts.md`.
+**Donde estan los entregables (carpeta reports del proyecto):**
+
+1. Informe en Markdown: reports/analytical_report.md
+2. Informe en PDF: reports/analytical_report.pdf
+3. Bitacora de prompts: prompts.md
+4. Figuras: reports/figures/
+
+Si el visor no abre el enlace, usa el explorador izquierdo de Cursor:
+carpeta **reports** -> archivos **analytical_report.md** y **analytical_report.pdf**.
 """
 )
 
