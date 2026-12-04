@@ -96,10 +96,10 @@ SECTIONS = [
         "5. Resultados",
         "Univariado: media alquileres 189.46; mediana 142; std 181.39; total 3,292,679.\n"
         "Temperatura media 20.38 C; humedad media 62.72%.\n"
-        "Clima: Clear 65.67%; Mist 26.15%; Light rain/snow 8.17%; Heavy 0.02% (n=3).\n\n"
+        "Clima: Despejado 65.67%; Niebla/nublado 26.15%; Lluvia/nieve ligera 8.17%; Fuerte 0.02% (n=3).\n\n"
         "Bivariado:\n"
         "- Top horas: 17h (461.45), 18h (425.51), 8h (359.01).\n"
-        "- Medias por clima: Clear 204.87; Mist 175.17; Light rain 111.58; Heavy 74.33.\n"
+        "- Medias por clima: Despejado 204.87; Niebla 175.17; Lluvia ligera 111.58; Fuerte 74.33.\n"
         "- corr temp=0.405; humidity=-0.323; wind=0.093.\n"
         "- Pico 331.65 vs fuera de pico 141.71; pico laboral 386.75.\n"
         "- corr temp en fin de semana 0.515; en pico laboral 0.461.\n\n"
@@ -122,7 +122,7 @@ SECTIONS = [
     ),
     (
         "8. Limitaciones y proximos pasos",
-        "Dataset de Washington D.C. (no Medellin); agregacion horaria; Heavy rain n=3; "
+        "Dataset de Washington D.C. (no Medellin); agregacion horaria; lluvia/nieve fuerte n=3; "
         "sin prueba de hipotesis formal. Proximo: modelo predictivo y replica si aparecen "
         "datos reales de EnCicla.",
     ),
