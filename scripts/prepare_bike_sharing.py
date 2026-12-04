@@ -8,20 +8,20 @@ RAW = ROOT / "data" / "raw" / "hour.csv"
 OUT = ROOT / "data" / "processed" / "bike_sharing_hourly.csv"
 
 WEATHER_MAP = {
-    1: "Clear / Partly cloudy",
-    2: "Mist / Cloudy",
-    3: "Light rain / snow",
-    4: "Heavy rain / snow",
+    1: "Despejado / Parcialmente nublado",
+    2: "Niebla / Nublado",
+    3: "Lluvia / nieve ligera",
+    4: "Lluvia / nieve fuerte",
 }
-SEASON_MAP = {1: "Spring", 2: "Summer", 3: "Fall", 4: "Winter"}
+SEASON_MAP = {1: "Primavera", 2: "Verano", 3: "Otono", 4: "Invierno"}
 WEEKDAY_MAP = {
-    0: "Sunday",
-    1: "Monday",
-    2: "Tuesday",
-    3: "Wednesday",
-    4: "Thursday",
-    5: "Friday",
-    6: "Saturday",
+    0: "Domingo",
+    1: "Lunes",
+    2: "Martes",
+    3: "Miercoles",
+    4: "Jueves",
+    5: "Viernes",
+    6: "Sabado",
 }
 
 
@@ -41,7 +41,7 @@ def main() -> None:
             "weekday": df["weekday"].map(WEEKDAY_MAP),
             "is_holiday": df["holiday"].astype("int64"),
             "is_workingday": df["workingday"].astype("int64"),
-            "day_type": df["workingday"].map({1: "Working day", 0: "Weekend / holiday"}),
+            "day_type": df["workingday"].map({1: "Dia laboral", 0: "Fin de semana / festivo"}),
             "weather": df["weathersit"].map(WEATHER_MAP),
             "temp_c": (df["temp"] * 41).round(2),
             "feels_like_c": (df["atemp"] * 50).round(2),

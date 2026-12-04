@@ -87,9 +87,15 @@ def bivariate(df: pd.DataFrame) -> dict:
     working_peak = df[(df["is_workingday"] == 1) & (df["is_peak_hour"] == 1)]
     weekend = df[df["is_workingday"] == 0]
 
-    clear_mean = float(df.loc[df["weather"] == "Clear / Partly cloudy", "total_rentals"].mean())
-    rain_mean = float(df.loc[df["weather"] == "Light rain / snow", "total_rentals"].mean())
-    heavy_mean = float(df.loc[df["weather"] == "Heavy rain / snow", "total_rentals"].mean())
+    clear_mean = float(
+        df.loc[df["weather"] == "Despejado / Parcialmente nublado", "total_rentals"].mean()
+    )
+    rain_mean = float(
+        df.loc[df["weather"] == "Lluvia / nieve ligera", "total_rentals"].mean()
+    )
+    heavy_mean = float(
+        df.loc[df["weather"] == "Lluvia / nieve fuerte", "total_rentals"].mean()
+    )
 
     # Temperature bins for interpretation
     df = df.copy()
@@ -179,10 +185,10 @@ def save_figures(df: pd.DataFrame) -> list[str]:
 
     # 3) Bar - weather categories
     order = [
-        "Clear / Partly cloudy",
-        "Mist / Cloudy",
-        "Light rain / snow",
-        "Heavy rain / snow",
+        "Despejado / Parcialmente nublado",
+        "Niebla / Nublado",
+        "Lluvia / nieve ligera",
+        "Lluvia / nieve fuerte",
     ]
     by_weather = (
         df.groupby("weather")["total_rentals"].mean().reindex(order)

@@ -160,7 +160,7 @@ md(
 )
 
 code(
-    """order = ['Clear / Partly cloudy', 'Mist / Cloudy', 'Light rain / snow', 'Heavy rain / snow']
+    """order = ['Despejado / Parcialmente nublado', 'Niebla / Nublado', 'Lluvia / nieve ligera', 'Lluvia / nieve fuerte']
 means = df.groupby('weather')['total_rentals'].mean().reindex(order)
 fig, ax = plt.subplots()
 ax.bar(range(len(means)), means.values, color='#2ca02c')

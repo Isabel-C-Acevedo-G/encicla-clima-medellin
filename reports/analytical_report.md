@@ -159,7 +159,7 @@ La evidencia indica que **mejor temperatura y mejor clima se asocian a más alqu
 
 - El dataset es de **Washington D.C.**, no de Medellín; las conclusiones no se extrapolan directamente a EnCicla.
 - Agregación **horaria** (no viaje a viaje ni por estación en este archivo).
-- `Heavy rain / snow` tiene solo **3** horas: la media 74,33 es frágil.
+- La categoría `Lluvia / nieve fuerte` tiene solo **3** horas: la media 74,33 es frágil.
 - Temperatura y humedad vienen **normalizadas** en el crudo; se desnormalizaron con los factores del Readme UCI.
 - No se modeló causalidad ni se hizo prueba de hipótesis formal (opcional en la guía).
 
